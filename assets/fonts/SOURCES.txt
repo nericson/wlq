@@ -1,0 +1,4 @@
+TeX Gyre Schola 2.005, by the TeX Gyre project. The four OpenType font
+files are distributed unmodified. See GUST-FONT-LICENSE.txt for permissions.
+The font source and complete distribution are available at
+https://ctan.org/pkg/tex-gyre and https://mirrors.ctan.org/fonts/tex-gyre.zip.

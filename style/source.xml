@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="card-filed-under-voice" xml:lang="en">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title type="main">A Card Filed under Voice</title>
+        <title type="short">A Card Filed under Voice</title>
+        <author>Editions Project</author>
+      </titleStmt>
+      <editionStmt>
+        <edition n="1.0">WLQ design specimen</edition>
+      </editionStmt>
+      <publicationStmt>
+        <publisher>Editions Project</publisher>
+        <date when="2026-12-07">7 December 2026</date>
+        <availability>
+          <licence target="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</licence>
+        </availability>
+      </publicationStmt>
+      <seriesStmt>
+        <title>WLQ design specimens</title>
+      </seriesStmt>
+      <sourceDesc>
+        <p>An original essay written for the WLQ design specimen. The cards, lesson and quoted catalogue entry are fictional.</p>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p>The inset quotation presents an invented catalogue entry. The note records one detail of the imagined card. The Greek word is supplied in Unicode.</p>
+      </editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident="en">English</language>
+        <language ident="grc">Ancient Greek</language>
+      </langUsage>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <p>Imagine a teacher handing around two vocabulary cards. One has a ragged lower edge. The other is square at all four corners, though someone folded it down the middle and smoothed it flat again. In the upper left corner of each, the same Greek word has been written in pencil. Which card would you put first in a catalogue?</p>
+      <p>A student turns the ragged card over. On the back, in four different hands, are the English words <hi rend="italic">voice</hi>, <hi rend="italic">river</hi>, <hi rend="italic">table</hi> and <hi rend="italic">lamp</hi>. A circle encloses the first word. The folded card has only a single word on its back, <hi rend="italic">voice</hi>. A pair of small pinholes passes through the crease. We can see what happened to the paper. It takes more work to say what happened in the room.</p>
+      <div type="section" xml:id="naming-the-card">
+        <head>Naming the card</head>
+        <p>The class begins with what both cards carry. The word on the front is <foreign xml:lang="grc">φωνή</foreign>. A student reads it aloud while her neighbor follows the letters with a finger. The accent belongs over the last vowel. At that size it would be easy to take a small stroke of pencil for a scratch in the card.<note place="foot" n="1" xml:id="note-accent">For this WLQ design specimen, imagine the accent appearing distinctly on both cards. The duplicate gives the class a second place to check its reading.</note> Reading the two cards side by side settles that part of the description.</p>
+        <p>The class agrees on a brief catalogue entry for the ragged card. It will fit on a slip small enough to keep beside the original.</p>
+        <quote>Vocabulary card. Greek word on the front. Four English words on the back, written in different hands. A pencil circle encloses the word “voice.” A strip is missing from the lower edge.</quote>
+        <p>Now a student proposes a livelier account. Perhaps four pupils stood at a desk and each supplied an answer. Perhaps a teacher drew the circle before handing the card back. Read aloud, the scene sounds quite plausible. The class keeps the proposed account on a separate slip. A visitor examining the card can decide how much of the scene the surviving marks will bear.</p>
+        <p>The teacher passes around a photograph of the two cards as they lay in the box. It shows the folded card on top. One student takes this as evidence that the folded card came later. Another takes the two sleeves out, reads the lower one first and puts it back on top. In a few seconds the order has changed. On the slip beside the photograph she writes the date of the photograph and the position of each card when the box was opened.</p>
+        <div type="subsection" xml:id="filing-the-pair">
+          <head>Filing the pair</head>
+          <p>When the box goes back on the shelf, one more decision remains. A catalogue arranged by the English word will place the cards together under V. A catalogue arranged by the Greek word will place them together under phi. Either arrangement will answer the question of a student who knows which language the catalogue uses. A cross-reference will help the student who remembers only what the teacher said aloud.</p>
+          <p>They give the sleeves the numbers 17 and 18 and copy those numbers into the catalogue. A student who borrows either card can return it to its proper place. At the foot of each entry they add the number of its companion. This small addition becomes interesting when a third card turns up under a different English heading. There is room beside each number for a sentence explaining why another card belongs in the same conversation.</p>
+          <p>Before returning the box, the teacher tries the catalogue on someone who missed the lesson. He asks for the card with all the guesses on it. The student at the drawer finds the entry for the ragged card, reads him the four choices and puts it in his hand. When he asks which child guessed “river,” she can point him to the letter forms on the back. He takes the card to a table by the window for a closer look.</p>
+          <p>The class slips a fresh divider into the box. On one side it gives the English heading, on the other the Greek. Both cards remain in their sleeves. The next reader can start with either word, find the pair and turn each over. The original lesson has vanished with its speakers. Its little exercise can still be tried by the next person who opens the drawer.</p>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>

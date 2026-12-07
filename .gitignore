@@ -1,0 +1,6 @@
+_site/
+.editions-engine/
+.venv/
+__pycache__/
+.*.lock
+.wlq-build-*/

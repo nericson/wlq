@@ -1,0 +1,75 @@
+name: Build and publish the Quarterly
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: journal-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - id: engine
+        run: echo "revision=$(cat editions-revision.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        with:
+          repository: nericson/editions
+          ref: ${{ steps.engine.outputs.revision }}
+          path: .editions-engine
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: .editions-engine/requirements.txt
+      - name: Install the publishing engine
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core fonts-noto-core fonts-liberation poppler-utils
+          python -m pip install -r .editions-engine/requirements.txt
+      - name: Check issue records, run publishing tests and build all renditions
+        run: |
+          python publish.py check
+          python -m unittest discover -s tests -v
+          python publish.py build --with-style --engine .editions-engine --base-url https://nericson.github.io/wlq/
+      - name: Validate EPUB packages with EPUBCheck 5.3.0
+        env:
+          RELEASE: https://github.com/w3c/epubcheck/releases/download/v5.3.0/epubcheck-5.3.0.zip
+          SHA256: 6c07e68584b2e2ce2f89fe06e1246dfead3eb36b46b340e7d93524f29dcff6c5
+        run: |
+          curl --fail --silent --show-error --location --retry 3 "$RELEASE" -o "$RUNNER_TEMP/epubcheck.zip"
+          echo "$SHA256  $RUNNER_TEMP/epubcheck.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/epubcheck.zip" -d "$RUNNER_TEMP"
+          while IFS= read -r -d '' ebook; do
+            java -jar "$RUNNER_TEMP/epubcheck-5.3.0/epubcheck.jar" "$ebook"
+          done < <(find _site -type f -name '*.epub' -print0)
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+          retention-days: 5
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: pages
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,76 @@
+{
+  "slug": "winter-2007",
+  "journal_title": "Wisconsin Lutheran Quarterly",
+  "title": "Winter 2007",
+  "season": "Winter",
+  "year": 2007,
+  "volume": 104,
+  "number": 1,
+  "publish": true,
+  "description": "John M. Brenner traces the Wisconsin Synod’s debt to C. F. W. Walther. John F. Brug examines the spices named in John 19:39 and the differences among manuscripts of the verse.",
+  "rights": "© 2007 Wisconsin Lutheran Seminary. John F. Brug’s brief is available from his digital archive.",
+  "sources": [
+    {
+      "title": "Original issue contents (preview) · Logos",
+      "url": "https://biblia.com/api/plugins/embeddedpreview?historybuttons=false&layout=minimal&navigationbox=false&resourceName=LLS%3AWLQ104&sharebutton=false"
+    },
+    {
+      "title": "Journal and full-text access information · Wisconsin Lutheran Seminary",
+      "url": "https://www.wls.edu/resources/publications/#wisconsin"
+    },
+    {
+      "title": "Subscriptions and single copies · Northwestern Publishing House",
+      "url": "https://online.nph.net/subscriptions/periodicals/wisconsin-lutheran-quarterly"
+    },
+    {
+      "title": "John 19:39 · Dr. John F. Brug Digital Archive",
+      "url": "https://profbrug.org/publications/paper-brugmyrrh"
+    }
+  ],
+  "articles": [
+    {
+      "slug": "speaking-the-truth-in-love",
+      "title": "Foreword: Speaking the Truth in Love",
+      "author": "John F. Brug",
+      "department": "Articles"
+    },
+    {
+      "slug": "finish-the-task-christ-gives-you",
+      "title": "Graduation Sermon 2006: Finish the Task Christ Gives You!",
+      "author": "Paul O. Wendland",
+      "department": "Articles"
+    },
+    {
+      "slug": "debt-to-walther",
+      "title": "The Wisconsin Synod’s Debt to C. F. W. Walther",
+      "author": "John M. Brenner",
+      "department": "Articles"
+    },
+    {
+      "slug": "myrrh-and-aloes",
+      "title": "Exegetical Brief: John 19:39—A Mixture of Myrrh and Aloes",
+      "author": "John F. Brug",
+      "department": "Articles",
+      "page_start": 52,
+      "page_end": 54,
+      "external_url": "https://profbrug.org/publications/paper-brugmyrrh",
+      "downloads": {
+        "Author’s PDF": "https://profbrug.org/files/paper-brugmyrrh"
+      },
+      "note": "Brug examines the spices Nicodemus brought for Jesus’ burial, the differences among Greek manuscripts, and how the reported weight affects the interpretation of John 19:39."
+    },
+    {
+      "slug": "sacrificial-giving",
+      "title": "Doctrinal Brief: Sacrificial Giving",
+      "author": "John D. Schuetze",
+      "department": "Articles"
+    },
+    {
+      "slug": "first-thessalonians-4-4",
+      "title": "Exegetical Brief: First Thessalonians 4:4",
+      "author": "Paul E. Zell",
+      "department": "Articles"
+    }
+  ],
+  "contents_note": "The six signed articles are listed here. The original issue contents preview also lists News and Comments and Reviewers’ Desk."
+}

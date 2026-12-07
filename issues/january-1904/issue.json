@@ -1,0 +1,69 @@
+{
+  "slug": "january-1904",
+  "journal_title": "Theologische Quartalschrift",
+  "issn": "0363-7255",
+  "title": "January 1904",
+  "volume": 1,
+  "number": 1,
+  "season": "January",
+  "year": 1904,
+  "language": "de",
+  "publish": true,
+  "pdf": "issue.pdf",
+  "description": "The journal opened its first issue in January 1904 with a foreword by A. Hönecke. Read the complete issue in its original German, including the opening essays and the Büchertisch book review.",
+  "rights": "The 1904 publication is in the U.S. public domain. Page images are from Wisconsin Lutheran Seminary’s digitized first volume.",
+  "sources": [
+    {
+      "title": "Original bound volume, 1904 (full-resolution PDF) · Wisconsin Lutheran Seminary",
+      "url": "https://www.dropbox.com/scl/fi/rwy5reydrwe8zep4uwtx1/WLQ-001-1904.pdf?rlkey=xkpworxo3uisxltk05qwj47er&dl=0"
+    },
+    {
+      "title": "Historical volumes · Wisconsin Lutheran Seminary",
+      "url": "https://www.wls.edu/theologische-quartalschrift/"
+    }
+  ],
+  "articles": [
+    {
+      "slug": "vorwort",
+      "title": "Vorwort",
+      "department": "Abhandlungen",
+      "author": "A. Hönecke",
+      "page_start": 1,
+      "page_end": 3,
+      "tei": "source.xml",
+      "note": "The original foreword is signed “H.” The annual contents give the author as Dr. A. Hönecke. This German transcription retains the original spelling and joins words divided at line endings. The three facsimiles reproduce the printed pages."
+    },
+    {
+      "slug": "zum-wesen-und-begriff-der-theologie",
+      "title": "Zum Wesen und Begriff der Theologie",
+      "department": "Abhandlungen",
+      "author": "A. Hönecke",
+      "page_start": 3,
+      "page_end": 17
+    },
+    {
+      "slug": "die-analogie-des-glaubens",
+      "title": "Die Analogie des Glaubens. Eine hermeneutische Untersuchung",
+      "department": "Abhandlungen",
+      "author": "Joh. Ph. Köhler",
+      "page_start": 18,
+      "page_end": 36
+    },
+    {
+      "slug": "neuere-faelschungen",
+      "title": "Neuere Fälschungen des Schriftprinzips",
+      "department": "Abhandlungen",
+      "author": "Aug. Pieper",
+      "page_start": 36,
+      "page_end": 47
+    },
+    {
+      "slug": "luthers-complete-works",
+      "title": "Luthers Complete Works in English",
+      "department": "Büchertisch",
+      "author": "Joh. Ph. Köhler",
+      "page_start": 47,
+      "page_end": 48
+    }
+  ]
+}

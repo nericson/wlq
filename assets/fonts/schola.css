@@ -1,0 +1,5 @@
+/* TeX Gyre Schola by the TeX Gyre project. See GUST-FONT-LICENSE.txt in this directory. */
+@font-face { font-family: 'TeX Gyre Schola'; src: url('texgyreschola-regular.otf') format('opentype'); font-style: normal; font-weight: 400; }
+@font-face { font-family: 'TeX Gyre Schola'; src: url('texgyreschola-italic.otf') format('opentype'); font-style: italic; font-weight: 400; }
+@font-face { font-family: 'TeX Gyre Schola'; src: url('texgyreschola-bold.otf') format('opentype'); font-style: normal; font-weight: 700; }
+@font-face { font-family: 'TeX Gyre Schola'; src: url('texgyreschola-bolditalic.otf') format('opentype'); font-style: italic; font-weight: 700; }

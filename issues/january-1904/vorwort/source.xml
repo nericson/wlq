@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="vorwort" xml:lang="de">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title>Vorwort</title><author>A. Hönecke</author></titleStmt>
+      <editionStmt><edition n="1.0">Digitale Leseausgabe</edition></editionStmt>
+      <publicationStmt>
+        <publisher>Editions Project</publisher>
+        <date when="2026-12-07">7. Dezember 2026</date>
+        <availability><p>Die Veröffentlichung von 1904 ist in den USA gemeinfrei.</p></availability>
+      </publicationStmt>
+      <sourceDesc>
+        <p>A. Hönecke, „Vorwort“, Theologische Quartalschrift, Jahrgang 1, Nr. 1 (Januar 1904), S. 1–3. Digitalisat des ersten Jahrgangs der Wisconsin Lutheran Seminary Library. Im Original ist das Vorwort mit „H.“ gezeichnet. Das Inhaltsverzeichnis des Jahrgangs nennt Dr. A. Hönecke.</p>
+        <bibl><ref target="https://www.wls.edu/theologische-quartalschrift/">Theologische Quartalschrift, Wisconsin Lutheran Seminary</ref></bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl><p>Die Schreibung, Satzzeichen und Absätze der Druckfassung sind beibehalten. Fraktur ist in Antiqua übertragen, langes s als s wiedergegeben und die Worttrennung am Zeilenende aufgehoben.</p></editorialDecl>
+    </encodingDesc>
+    <profileDesc><langUsage><language ident="de">Deutsch</language></langUsage></profileDesc>
+  </teiHeader>
+  <facsimile>
+    <surface xml:id="seite-1" n="Seite 1">
+      <desc>Jahrgang 1, Januar 1904, Nr. 1. Anfang des Vorworts.</desc>
+      <graphic url="facsimiles/seite-1.png" mimeType="image/png"><desc>Erste Druckseite mit Zeitschriftentitel, Heftangaben und der Überschrift „Vorwort“.</desc></graphic>
+    </surface>
+    <surface xml:id="seite-2" n="Seite 2">
+      <desc>Das Vorwort wird auf Seite 2 fortgesetzt.</desc>
+      <graphic url="facsimiles/seite-2.png" mimeType="image/png"><desc>Zweite Druckseite mit dem Kolumnentitel „Vorwort“ und drei Textabsätzen in Fraktur.</desc></graphic>
+    </surface>
+    <surface xml:id="seite-3" n="Seite 3">
+      <desc>Der Schluss des Vorworts steht über der Trennlinie auf Seite 3.</desc>
+      <graphic url="facsimiles/seite-3.png" mimeType="image/png"><desc>Dritte Druckseite. Unter dem Schlussabsatz und der Signatur „H.“ beginnt die nächste Abhandlung.</desc></graphic>
+    </surface>
+  </facsimile>
+  <text><body><div type="article" xml:id="text">
+    <p facs="#seite-1">Bei dem ersten Erscheinen der gegenwärtigen theologischen Quartalschrift bedarf es nur weniger Worte der Einführung und des Geleites. Über die wichtigsten Punkte, die ein Vorwort enthalten müßte, kann ja schwerlich etwas gesagt werden, was erst eine unerwartete Information brächte.</p>
+    <p>So bedarf es kaum einer Erklärung für das Erscheinen der Zeitschrift. Es ist das doch etwas selbstverständliches. Es gehört für eine Synode oder Verbindung von Synoden doch wohl zu den Lebensbedingungen, daß sie vor allen Dingen ein Kirchenblatt für ihre Gemeinden, dann aber auch eine Zeitschrift theologischer Art für Lehre, Predigt und Praxis habe. Es verhält sich daher denn auch mit dem Erscheinen unserer Zeitschrift nicht so, als ob erst durch die gegenwärtigen Zeitläufte in der lutherischen Kirche der Gedanke an Herausgabe einer Zeitschrift wäre hervorgerufen worden; vielmehr der Wunsch in dieser Richtung war schon seit einer beträchtlichen Reihe von Jahren ein sehr lebhafter und stand zum guten Teil mit dem, was gegenwärtig unsere lutherische Kirche bewegt, in keiner Verbindung. Daß die Zeitschrift trotz der lebhaften Wünsche nicht schon früher ins Leben trat, hatte mancherlei Gründe, und wenn jetzt ihr Erscheinen wohl den Brüdern in unsern Synodalkreisen recht erwünscht sein wird, so ist doch eben ihr Erscheinen vor allen Dingen daraus zu erklären, daß die Herausgabe durch die Verhältnisse mehr wie früher möglich gemacht wurde. Es soll dies alles vornehmlich zu dem Zwecke gesagt sein, daß man nicht nach besonderen Intentionen und Gründen für die Herausgabe der Zeitschrift suche.</p>
+    <p>Sind über den Standpunkt, den eine neu erscheinende kirchliche Zeitschrift einnehmen will, sonst wohl eingehende Erklärungen nötig, so können unsererseits irgend welche Erklärungen nur aussprechen, was so wie so erwartet wird. Es versteht sich ja von selbst, daß der Standpunkt der Zeitschrift eben der der Synodalkonferenz ist. Wir sagen damit nicht, daß dies ein besonderer lutherischer Standpunkt sei, sondern daß er der schrift- und bekenntnismäßige Standpunkt sei. Woher sollte sonst Gewißheit und Freudigkeit zum Werke uns kommen? Wir sind uns bewußt, daß wir nicht theologische Liebhabereien und Spezialitäten vertreten, sondern die Schrift selbst: Die göttliche Entstehung der Schrift durch die Wortinspiration, die göttliche Autorität der Schrift, daß wir uns durch nichts bestimmen lassen, als durch das klare Wort der Schrift, von welcher unserer Stellung eben gegenwärtig unsere Weise, uns die Schrift durch die Schrift allein auslegen zu lassen, sowie im Besonderen unsere Stellung in der Lehre von der Gnadenwahl so zu sagen Exponenten sind.</p>
+    <p facs="#seite-2">Was nun die Quartalschrift bringen soll, bedarf in der Hauptsache auch nicht vieler Erklärungen. Sie soll Abhandlungen über Stücke der Lehre insgemein bringen. Daß dabei Stücken, die entweder für die lutherische Kirche unseres Landes überhaupt, oder für unsere Synodalkreise im Besonderen von Interesse sind, auch besondere Aufmerksamkeit zuteil werden muß, ist selbstverständlich. Nur das bedarf etwa besonderer Erwähnung, daß unsere Quartalschrift auch dem Felde der Homiletik gewidmet sein und demnach teils homiletische Fragen behandeln, teils auch Predigtstudien und Predigtentwürfe, zunächst über die kirchlichen Perikopen, aber dann auch über freie Texte bringen soll.</p>
+    <p>Was die Ziele der Quartalschrift und aller Arbeit für dieselbe und darin Gegebene anbetrifft, so können sie christlicher Weise vornehmlich nur folgende zwei sein: Zunächst den Synodalkreisen, von welchen sie herausgegeben wird, zu nützen, in rechter, nachhaltiger Weise. Eine schwere Aufgabe, für die wir des gnädigen Gottes Geben und Beistehen ernstlich und gläubig erbitten. Nicht minder für das andere Ziel, und das ist das, welches Gottes wohl erkennbares Wirken und Schaffen in der lutherischen Kirche unseres Landes uns stellt. Gott läßt durch unsere Synoden jetzt eine starke Bewegung zur Einigung in der Lehre gehen. Und dieser Bewegung zu dienen, soll unsere Ziel auch sein in Aufrichtigkeit, Ehrlichkeit und christlicher Liebe, aber darum auch nicht in der leisesten Nachgiebigkeit, wo wir um Gewissens willen, überwunden durch das klare Zeugnis göttlichen Wortes, nicht nachgeben können. Ist doch auch mit Paktieren, wie es heutigen Tages wohl da und dort in Dingen der Lehre geschieht, gar nichts geschafft. Das bringt keine Einigung zu stande, in welcher Lutheraner wirklich ein Herz und eine Seele sein könnten. Wir können nur herzlich einig sein, wo kein wunder Punkt bei jeglicher Berührung den einen oder den andern schmerzt.</p>
+    <p facs="#seite-3">Wir hoffen, daß unsere Quartalschrift freundliche Aufnahme und nicht minder, daß sie hilfreiche Mitarbeiter findet, die in unserm Sinne an dem Gedeihen derselben gern mitarbeiten. Vor allen Dingen hoffen wir auf Gottes Segen. Ihm sei die Zeitschrift befohlen. Er fördere sie nach seinem Wohlgefallen und zu seines Namens Ehre. Amen.</p>
+    <p>H.</p>
+  </div></body></text>
+</TEI>
