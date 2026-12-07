@@ -9,6 +9,8 @@ import re
 from shutil import copytree
 from urllib.parse import urljoin, urlsplit
 
+from article_reading import load_reading
+
 JOURNAL = "Wisconsin Lutheran Quarterly"
 ISSN = "0362-5648"
 WLS = "https://www.wls.edu/resources/publications/"
@@ -127,7 +129,8 @@ def logo(root):
             '<span>Wisconsin Lutheran</span> <strong>Quarterly</strong></a>')
 
 
-def page(output, route, title, description, main, current="", metadata="", base_url=""):
+def page(output, route, title, description, main, current="", metadata="", base_url="",
+         main_id="main", reader_styles="", reader_scripts=""):
     depth = len(Path(route).parts)
     root = "../" * depth or "./"
     nav = []
@@ -142,17 +145,17 @@ def page(output, route, title, description, main, current="", metadata="", base_
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}{"" if title == JOURNAL else " | " + JOURNAL}</title>
 <meta name="description" content="{e(description)}">{canonical}{metadata}
-<link rel="stylesheet" href="{root}assets/fonts/schola.css"><link rel="stylesheet" href="{root}assets/site.css"></head><body>
-<a class="skip" href="#main">Skip to content</a>
+<link rel="stylesheet" href="{root}assets/fonts/schola.css"><link rel="stylesheet" href="{root}assets/site.css">{reader_styles}</head><body>
+<a class="skip" href="#{main_id}">Skip to content</a>
 <header class="site-header"><div class="header-inner">
 <div class="colophon"><a href="{WLS}">Wisconsin Lutheran Seminary</a><span>ISSN {ISSN}</span></div>
 <div class="masthead">{logo(root)}<p>Edited by the faculty of Wisconsin Lutheran Seminary</p></div>
 <nav class="main-nav" aria-label="Main">{"".join(nav)}</nav></div></header>
-<main id="main" tabindex="-1" class="wrap">{main}</main>
+<main id="{main_id}" tabindex="-1" class="wrap">{main}</main>
 <footer><div class="footer-inner"><div><a class="footer-name" href="{root}index.html">{JOURNAL}</a>
 <p>Wisconsin Lutheran Seminary · Mequon, Wisconsin</p></div>
 <nav aria-label="Footer">{link(root+"archive/", "Issue archive")}{link(root+"about/", "About the journal")}{link(SUBSCRIPTIONS, "Print subscriptions")}</nav>
-</div></footer></body></html>'''
+</div></footer>{reader_scripts}</body></html>'''
     target = output / route
     target.mkdir(parents=True, exist_ok=True)
     (target / "index.html").write_text(html, encoding="utf-8")
@@ -280,6 +283,19 @@ def style_page(output, base_url):
     page(output, "style", "WLQ style specimen", "An original specimen of the WLQ publication design in five formats, with TEI source.", main, base_url=base_url)
 
 
+def availability(issue, item):
+    """Return a direct text link for an external reading, or a local availability label."""
+    if item.get("html") and not urlsplit(item["html"]).scheme:
+        return "HTML full text"
+    external = item.get("html") or item.get("external_url")
+    if external:
+        return (f'<a href="{e(href(external))}" aria-label="{e(item["title"])} — full text on another site">'
+                'Full text on another site</a>')
+    if item.get("pdf") or issue.get("pdf"):
+        return "Print PDF"
+    return "Catalogue record"
+
+
 def contents(issue):
     toc = []
     for index, (name, items) in enumerate(departments(issue).items(), 1):
@@ -288,7 +304,8 @@ def contents(issue):
             byline = ", ".join(authors(item))
             label = pages_label(item)
             rows.append(f'<li><div>{link(slug(item)+"/", item["title"])}' + (f'<p>{e(byline)}</p>' if byline else '')
-                        + '</div>' + (f'<span class="folio">{e(label)}</span>' if label else '') + '</li>')
+                        + '</div><div class="entry-access">' + (f'<span class="folio">{e(label)}</span>' if label else '')
+                        + f'<span class="access-label">{availability(issue, item)}</span></div></li>')
         toc.append(f'<section id="section-{index}" class="contents-group"><h3>{e(name)}</h3><ol>{"".join(rows)}</ol></section>')
     return '<h2 class="contents-label" id="contents">Contents</h2>' + "".join(toc) if toc else ""
 
@@ -346,7 +363,14 @@ def article_page(output, issue, item, pos, base_url):
     head = (f'<header class="article-heading"><p class="eyebrow">{e(group)}</p><h1>{e(title)}</h1>'
             + (f'<p class="byline">{e(byline)}</p>' if byline else '') + f'<p class="article-imprint">{e(imprint(issue))} / {e(issue_name)}'
             + (f' <span>·</span> {e(pages_label(item))}' if pages(item) else '') + '</p></header>')
-    access = [("Read article (HTML)", item.get("html")), ("Read article online",item.get("external_url")), ("Download article PDF",item.get("pdf"))]
+    reading = load_reading(output / route, item.get("html", ""), item.get("language") or issue.get("language") or "en")
+    resources_id = reading.available_id("article-downloads")
+    citation_id = reading.available_id("article-citation")
+    if reading.body:
+        head += (f'<nav class="article-shortcuts" aria-label="Article tools">{link("#"+resources_id, "Other formats")}'
+                 f'{link("#"+citation_id, "Cite this article")}</nav>')
+    html_label = "Standalone HTML" if reading.body else "Read article (HTML)"
+    access = [(html_label, item.get("html")), ("Read article online",item.get("external_url")), ("Download article PDF",item.get("pdf"))]
     access.extend(item.get("downloads", {}).items())
     if issue.get("pdf"):
         access.append(("View in issue PDF", issue_pdf_for_article(issue, item)))
@@ -363,10 +387,11 @@ def article_page(output, issue, item, pos, base_url):
     if item.get("note"):
         body += f'<section><h2>Editorial note</h2><p>{e(item["note"])}</p></section>'
     if resources:
-        body += f'<section><h2>Reading &amp; downloads</h2>{resources}</section>'
+        label = "Other formats and sources" if reading.body else "Reading &amp; downloads"
+        body += f'<section id="{resources_id}"><h2>{label}</h2>{resources}</section>'
     else:
         body += f'<section><h2>Access</h2><p>This catalogue entry identifies the article in print. {link("../", "See issue information")} for availability.</p></section>'
-    body += f'<section><h2>Cite this article</h2><p class="citation">{citation(issue,item)}</p></section>'
+    body += f'<section id="{citation_id}"><h2>Cite this article</h2><p class="citation">{citation(issue,item)}</p></section>'
     nav = []
     for index,label in ((pos-1,"Previous"),(pos+1,"Next")):
         if 0 <= index < len(issue["articles"]):
@@ -375,8 +400,9 @@ def article_page(output, issue, item, pos, base_url):
     adjacent = '<nav class="adjacent" aria-label="Adjacent articles">'+"".join(nav)+'</nav>' if nav else ""
     article_base = urljoin(base_url.rstrip("/")+"/",route+"/") if base_url else ""
     meta = article_meta(issue,item,article_base)
-    page(output,route,title,f"{title}. {issue_name}. {JOURNAL}.",crumbs+head+'<div class="article-body">'+body+'</div>'+adjacent,
-         metadata=meta,base_url=base_url)
+    page(output,route,title,f"{title}. {issue_name}. {JOURNAL}.",crumbs+head+reading.body+'<div class="article-body">'+body+'</div>'+adjacent,
+         metadata=meta, base_url=base_url, main_id=reading.available_id("main"),
+         reader_styles=reading.styles, reader_scripts=reading.scripts)
 
 
 def sort_key(issue):

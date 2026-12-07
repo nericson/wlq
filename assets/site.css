@@ -173,3 +173,42 @@ footer p { margin-top: .25rem }
   .contents-group li,.highlights li { break-inside: avoid }
   a { color: black }
 }
+
+/* A local article opens in the journal with a readable, reflowing text column. */
+.article-shortcuts { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem 1.5rem; margin: 1.15rem auto 0; font: 550 .82rem/1.5 var(--sans); color: var(--muted) }
+.wlq-reading { max-width: 65ch; margin: clamp(1.7rem, 4vw, 3rem) auto 0; font-size: clamp(1.06rem, 1.6vw, 1.19rem); line-height: 1.62; overflow-wrap: break-word; --heading: var(--serif) }
+.wlq-reading p { margin-block: .4em }
+.wlq-reading p+p { text-indent: 1.8em }
+.wlq-reading h2,.wlq-reading h3,.wlq-reading h4 { margin: 1.75em auto .6em; text-align: center; font-size: 1.14em; font-weight: bold; line-height: 1.3 }
+.wlq-reading h3,.wlq-reading h4 { font-style: italic; font-weight: 400; font-size: 1.07em }
+.wlq-reading :is(blockquote,.block-quote) { font-size: .93em; line-height: 1.48; margin: 1rem 6%; }
+.wlq-reading .italic,.wlq-reading .tei-foreign,.wlq-reading .tei-title { font-style: italic }
+.wlq-reading .bold { font-weight: bold }
+.wlq-reading .pb,.wlq-reading [role="doc-pagebreak"] { color: var(--muted); font: .73rem/1.5 var(--sans); font-variant-numeric: tabular-nums }
+.wlq-reading .tei-pb { float: inline-end; margin-inline-start: 1em }
+.wlq-reading .footnote { display: grid; grid-template-columns: auto 1fr; gap: .65em; font-size: .88em; margin: .5rem 0; }
+.wlq-reading .footnote dd { min-width: 0 }
+.wlq-reading a.note { vertical-align: super; font-size: .74em; }
+.wlq-reading :is(sup,sub) { line-height: 0 }
+.wlq-reading sup a { font-family: var(--sans); font-size: .82em }
+.wlq-reading .fn-back { margin-inline-start: .45em }
+.wlq-reading img,.wlq-reading svg { max-width: 100%; height: auto }
+.wlq-reading figure { margin: 1.5rem 0 }
+.wlq-reading figcaption,.reader-credit { font-size: .88em; color: var(--muted); line-height: 1.5 }
+.wlq-reading table { max-width: 100%; border-collapse: collapse; margin: 1.25em auto; font-size: .88em; line-height: 1.4; overflow-wrap: anywhere }
+.wlq-reading th,.wlq-reading td { text-align: start; vertical-align: top; padding: .45em .55em; border-bottom: 1px solid var(--rule) }
+.wlq-reading caption { text-align: start; padding-bottom: .4em; font-weight: bold }
+.wlq-reading .reader-credit { margin-top: 2em; padding-top: .65em; border-top: 1px solid var(--rule) }
+.wlq-reading [id],.article-body section[id] { scroll-margin-top: 1rem }
+.wrap .wlq-reading.parallel { width: 100%; max-width: 100%; }
+@media screen and (max-width: 57.99rem) { .wrap .wlq-reading.parallel { max-width: 65ch } }
+@media print { .article-shortcuts { display: none } .wlq-reading { font-size: 10.5pt; max-width: 100% } }
+.entry-access { flex: 0 0 auto; display: grid; gap: .18rem; justify-items: end; max-width: 12ch; text-align: end; }
+.access-label { font: .75rem/1.35 var(--sans); color: var(--muted); }
+.evidence-dialog { --heading: var(--serif) }
+@media (max-width: 620px) {
+  .contents-group li { flex-wrap: wrap; gap: .35rem; }
+  .contents-group li > div:first-child { width: 100%; }
+  .entry-access { display: flex; gap: .55rem; max-width: none; align-items: baseline; }
+}
+.contents-group li .access-label a { display: inline; font: inherit; text-decoration: underline }

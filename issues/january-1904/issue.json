@@ -10,7 +10,7 @@
   "language": "de",
   "publish": true,
   "pdf": "issue.pdf",
-  "description": "The journal opened its first issue in January 1904 with a foreword by A. Hönecke. Read the complete issue in its original German, including the opening essays and the Büchertisch book review.",
+  "description": "Read the complete inaugural issue in German, with A. Hönecke’s foreword, the three essays, an unsigned question with a quotation from Luther, and the Büchertisch review. Each contribution has a reading text and links to its original pages.",
   "rights": "The 1904 publication is in the U.S. public domain. Page images are from Wisconsin Lutheran Seminary’s digitized first volume.",
   "sources": [
     {
@@ -39,7 +39,9 @@
       "department": "Abhandlungen",
       "author": "A. Hönecke",
       "page_start": 3,
-      "page_end": 17
+      "page_end": 17,
+      "tei": "source.xml",
+      "note": "This reading text covers the complete installment printed in January 1904. It was transcribed with Fraktur OCR. Article boundaries and selected passages were checked against the scan. Consult the printed pages when citing the German or original-language quotations."
     },
     {
       "slug": "die-analogie-des-glaubens",
@@ -47,7 +49,9 @@
       "department": "Abhandlungen",
       "author": "Joh. Ph. Köhler",
       "page_start": 18,
-      "page_end": 36
+      "page_end": 36,
+      "tei": "source.xml",
+      "note": "This reading text covers the complete installment printed in January 1904. It was transcribed with Fraktur OCR. Article boundaries and selected passages were checked against the scan. Consult the printed pages when citing the German or original-language quotations."
     },
     {
       "slug": "neuere-faelschungen",
@@ -55,7 +59,17 @@
       "department": "Abhandlungen",
       "author": "Aug. Pieper",
       "page_start": 36,
-      "page_end": 47
+      "page_end": 46,
+      "tei": "source.xml"
+    },
+    {
+      "slug": "gnadenwille-und-gnadenwahl",
+      "title": "Ist nicht der allgemeine Gnadenwille Gottes, im Evangelium geoffenbart, kräftig genug, die Sünder selig zu machen?",
+      "department": "Lesestück",
+      "page_start": 46,
+      "page_end": 47,
+      "tei": "source.xml",
+      "note": "An unsigned editorial question introduces a quotation from Martin Luther. It follows the signed conclusion to August Pieper’s contribution on page 46."
     },
     {
       "slug": "luthers-complete-works",
@@ -63,7 +77,8 @@
       "department": "Büchertisch",
       "author": "Joh. Ph. Köhler",
       "page_start": 47,
-      "page_end": 48
+      "page_end": 48,
+      "tei": "source.xml"
     }
   ]
 }

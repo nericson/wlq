@@ -8,11 +8,15 @@
   "number": 1,
   "publish": true,
   "description": "John M. Brenner traces the Wisconsin Synod’s debt to C. F. W. Walther. John F. Brug examines the spices named in John 19:39 and the differences among manuscripts of the verse.",
-  "rights": "© 2007 Wisconsin Lutheran Seminary. John F. Brug’s brief is available from his digital archive.",
+  "rights": "© 2007 Wisconsin Lutheran Seminary. The Seminary’s Essay File provides the linked reading copies.",
   "sources": [
     {
       "title": "Original issue contents (preview) · Logos",
       "url": "https://biblia.com/api/plugins/embeddedpreview?historybuttons=false&layout=minimal&navigationbox=false&resourceName=LLS%3AWLQ104&sharebutton=false"
+    },
+    {
+      "title": "Wisconsin Lutheran Seminary Essay File",
+      "url": "https://www.wls.edu/resources/essay-files/"
     },
     {
       "title": "Journal and full-text access information · Wisconsin Lutheran Seminary",
@@ -32,19 +36,37 @@
       "slug": "speaking-the-truth-in-love",
       "title": "Foreword: Speaking the Truth in Love",
       "author": "John F. Brug",
-      "department": "Articles"
+      "department": "Articles",
+      "sources": [
+        {
+          "title": "Winter 2007 journal text in the licensed digital volume",
+          "url": "https://verbum.com/product/32480/wisconsin-lutheran-quarterly-volume-104"
+        }
+      ]
     },
     {
       "slug": "finish-the-task-christ-gives-you",
       "title": "Graduation Sermon 2006: Finish the Task Christ Gives You!",
       "author": "Paul O. Wendland",
-      "department": "Articles"
+      "department": "Articles",
+      "external_url": "https://docs.google.com/document/d/1gU9m4YIgo7fV-_bIEPe3097Jta80_SIpgMOvcPsuMEk/mobilebasic"
     },
     {
       "slug": "debt-to-walther",
       "title": "The Wisconsin Synod’s Debt to C. F. W. Walther",
       "author": "John M. Brenner",
-      "department": "Articles"
+      "department": "Articles",
+      "note": "Brenner presented a paper of the same title in Dorr, Michigan, on May 2, 2006. The Seminary’s Essay File provides the full text of that conference version.",
+      "sources": [
+        {
+          "title": "Read the 2006 conference paper in the WLS Essay File (HTML)",
+          "url": "https://docs.google.com/document/d/1kdL0tieBRQo_WN4mRsAHq3bZGKhRNaRn8O-qdkMJrbg/mobilebasic"
+        },
+        {
+          "title": "Winter 2007 journal text in the licensed digital volume",
+          "url": "https://verbum.com/product/32480/wisconsin-lutheran-quarterly-volume-104"
+        }
+      ]
     },
     {
       "slug": "myrrh-and-aloes",
@@ -53,24 +75,37 @@
       "department": "Articles",
       "page_start": 52,
       "page_end": 54,
-      "external_url": "https://profbrug.org/publications/paper-brugmyrrh",
+      "external_url": "https://docs.google.com/document/d/1t4P4_BLRdPJFVoqOxx4YUKDB3dRi93DgrVeWOMfl3nY/mobilebasic",
       "downloads": {
         "Author’s PDF": "https://profbrug.org/files/paper-brugmyrrh"
       },
-      "note": "Brug examines the spices Nicodemus brought for Jesus’ burial, the differences among Greek manuscripts, and how the reported weight affects the interpretation of John 19:39."
+      "note": "Brug examines the spices Nicodemus brought for Jesus’ burial, the differences among Greek manuscripts, and how the reported weight affects the interpretation of John 19:39.",
+      "sources": [
+        {
+          "title": "Author’s digital archive",
+          "url": "https://profbrug.org/publications/paper-brugmyrrh"
+        },
+        {
+          "title": "Wartburg Project edition",
+          "url": "https://wartburgproject.org/articles/2012/01/a-mixture-of-myrrh-and-aloes-an-exegetical-brief-on-john-19-39"
+        }
+      ]
     },
     {
       "slug": "sacrificial-giving",
       "title": "Doctrinal Brief: Sacrificial Giving",
       "author": "John D. Schuetze",
-      "department": "Articles"
+      "department": "Articles",
+      "external_url": "https://docs.google.com/document/d/1IJHxOySXiE1hcBqdKdSdfnQC1V_MpQWBvKpGspW5b1I/mobilebasic"
     },
     {
       "slug": "first-thessalonians-4-4",
       "title": "Exegetical Brief: First Thessalonians 4:4",
       "author": "Paul E. Zell",
-      "department": "Articles"
+      "department": "Articles",
+      "external_url": "https://docs.google.com/document/d/1-xRPvC3OhmPid4F8DDOGciiN2LWWllNyU-wzIPIrNzs/mobilebasic"
     }
   ],
-  "contents_note": "The six signed articles are listed here. The original issue contents preview also lists News and Comments and Reviewers’ Desk."
+  "contents_note": "The Seminary’s Essay File provides full-text HTML copies of Wendland’s sermon and the briefs by Brug, Schuetze, and Zell, plus a related 2006 conference version of Brenner’s paper. The licensed digital volume includes all six articles, News and Comments, and Reviewers’ Desk.",
+  "access_url": "https://verbum.com/product/32480/wisconsin-lutheran-quarterly-volume-104"
 }

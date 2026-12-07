@@ -1,6 +1,6 @@
 # Publishing a journal issue
 
-The journal uses an issue record to populate the home page, volume archive, table of contents, and individual article pages. Volume and number identify the issue. Each article keeps a stable URL based on its slug. A PDF can retain its printed page numbers while the article page supplies a searchable title, author, department, and citation.
+The journal uses an issue record to populate the home page, volume archive, table of contents, and individual article pages. Volume and number identify the issue. Each article keeps a stable URL based on its slug. Selecting a title opens its full reading text whenever the issue supplies TEI or local HTML. Its original print pagination, citation, and downloads remain available on that same page.
 
 ## Start an issue
 
@@ -54,6 +54,24 @@ A release built solely from records, links, and existing files needs Python 3.12
 When releasing a TEI article, set `publish = true` in its `edition.toml` as well as clearing the issue record. The TEI build supplies HTML, Word, PDF, Markdown, EPUB, and source XML on the article page. If the article record already specifies a print PDF, readers can also download the new typeset PDF. For standalone HTML that needs images or styles, list the relative paths of those files in the article's `assets` array. Unlisted working files stay out of the build.
 
 For a contribution with multiple authors, supply an `authors` array in byline order. Each author appears separately in the page's citation metadata. Historical records can set `journal_title` to the title under which the issue appeared. Leave unavailable article page numbers blank.
+
+## Publish a full HTML article
+
+For a TEI article, the publisher places the generated transcription, notes, and facsimile controls directly on its article page. For an article already transcribed in HTML, set its `html` field to `reading.html` and place that file in the article directory. The static site includes its paragraphs in the page source, so readers can search, select, copy, and navigate the text with JavaScript disabled.
+
+In a standalone HTML file, mark the contribution as shown below. Place the standalone title and byline before the marked article. The journal supplies them from the issue record when it builds the canonical page.
+
+```html
+<article data-reading-body lang="en">
+  <p>The main reading begins here.<sup><a id="ref-1" href="#note-1">1</a></sup></p>
+  <h2>Notes</h2>
+  <ol><li id="note-1">A source citation. <a href="#ref-1">Return to text</a></li></ol>
+</article>
+```
+
+Keep the article’s subheadings, quotations, original languages, tables, figures, and note links inside the marked element. Use the actual article language in `lang` and mark Hebrew passages with appropriate `lang` and `dir` attributes. Existing standalone files with an `article` or `main` element can use that container automatically. Use a marked container when the standalone page has separate site navigation or publisher furniture.
+
+The journal styles body text, tables and notes. If a layout needs custom rules, add `data-reading-style` to a stylesheet link or style element and scope its rules to the reading text. Declare any local stylesheets and illustrations in the article’s `assets` list. Editors can link externally hosted text with `external_url` and identify subscription or catalogue access using the separate access fields.
 
 ## Preview and release
 

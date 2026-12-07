@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="gnadenwille-und-gnadenwahl" xml:lang="de">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title>Ist nicht der allgemeine Gnadenwille Gottes, im Evangelium geoffenbart, kräftig genug, die Sünder selig zu machen?</title><author>Ohne Verfasserangabe</author></titleStmt>
+      <editionStmt><edition n="1.0">Digitale Leseausgabe</edition></editionStmt>
+      <publicationStmt>
+        <publisher>Editions Project</publisher>
+        <date when="2026-12-07">7. Dezember 2026</date>
+        <availability><p>Die Veröffentlichung von 1904 ist in den USA gemeinfrei.</p></availability>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Theologische Quartalschrift, Jahrgang 1, Nr. 1 (Januar 1904), S. 46–47. Das selbständige Lesestück folgt nach der Unterschrift und dem Fortsetzungshinweis des Beitrags von Aug. Pieper. Ein eigener Verfasser ist nicht angegeben. Die Überschrift der digitalen Ausgabe übernimmt die einleitende Frage. Die Zuschreibung des Zitats an Martin Luther und die Fundstelle stehen im Druck.</p>
+        <p><ref target="https://www.wls.edu/theologische-quartalschrift/">Digitalisat des ersten Jahrgangs, Wisconsin Lutheran Seminary Library</ref></p>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc><editorialDecl><p>Der vollständige Beitrag wurde mit Hilfe von Fraktur-OCR transkribiert und mit den digitalisierten Druckseiten verglichen. Die historische Schreibung ist beibehalten. Langes s erscheint als s, Sperrsatz als Hervorhebung und das Abkürzungszeichen für et cetera als „etc.“. Worttrennungen am Zeilenende sind aufgehoben. Seitenwechsel sind im Text kodiert.</p></editorialDecl></encodingDesc>
+    <profileDesc><langUsage><language ident="de">Deutsch</language></langUsage></profileDesc>
+  </teiHeader>
+  <text><body>
+    <div xml:id="beitrag">
+        <p><pb n="46"/>— <hi rend="italic">Ist nicht der allgemeine Gnadenwille Gottes, im Evangelium geoffenbart, kräftig genug, die Sünder selig zu machen?</hi> — Antwort: <hi rend="italic">Ganz gewiß! — Wozu ist denn die besondere Gnadenwahl noch nütze?</hi></p>
+        <p>Luther: „Das sind auch D. Ökolampads schändlich greulicher Lästerungen zwo, daß er fragt, wozu es nütz und not sei, daß Christus Leib im Brot sei. Und wo wirs nicht werden anzeigen, will er schließen, es sei nichts dran. Was soll ich doch sagen...? Wohlan, wenn wirs gleich nicht können anzeigen, wie es nütz und not wäre, daß Christus Leib im Brot sei, sollte darum Gottes Wort falsch oder nach unserm Dünkel zu drehen sein? Ein fromm, gottfürchtig Herz tut also: es fragt am ersten, ob’s Gottes Wort sei; wenn es das hört, so dämpft es mit Händen und Füßen diese Frage, wozu es nütz oder not sei. Denn es spricht mit Furcht und Demut also: Mein lieber Gott, ich bin blind, weiß wahrlich nicht, was mir nütz oder not sei, wills auch nicht wissen, sondern glaube und traue dir, daß du es am allerbesten weißest und meinests nach deiner göttlichen Güte und Weisheit; ich lasse mir genügen und bin dazu froh, daß ich dein bloßes Wort höre und deinen Willen vernehme.</p>
+        <p>Aber die ...... kehren solches um und wollen mit der Frage, wozu es nutz und not sei, Gottes Wort dämpfen, setzen sich frei zu Richtstuhl, fordern Gott vor Gericht um sein Wort und fragen den armen Schuldigen, warum er solche Worte setze und rede, was für Nutz und Not sei, solches zu tun und zu reden. Wo er nicht anzeigt Nutz und Not, kreuzigen sie ihn flugs dahin als einen Übeltäter, rühmen sich darnach mit den Juden, als haben sie die gewisse Wahrheit und Gott einen Dienst daran getan. Ist das nicht schrecklich zu hären? So läuft man an, wenn man Gottes Wort mit Menschendünkel will handeln...... Wenn sie <pb n="47"/>aber etwas verständig wären im Glauben und hätten des ein Fünklein jemals gefühlt, so wüßten sie, daß des Glaubens höchste einige Tugend, Art und Ehre ist, daß er nicht wissen will, wozu es nutz oder not sei, was er glaubt. Denn er will Gott nicht umzirkeln oder zur Frage setzen, warum, wozu, aus was Not er solches heiße oder befehle, sondern gerne unweise sein, Gott die Ehre geben und seinem bloßen Wort glauben.</p>
+        <p>(„Daß diese Worte etc.“, St. L. A. XX, p. 870, f.)</p>
+    </div>
+  </body></text>
+</TEI>

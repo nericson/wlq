@@ -165,10 +165,18 @@ class JournalPublicationTests(unittest.TestCase):
         first = pages[public / "125-1" / "types-and-sorts" / "index.html"]
         self.assertIn(external, first.urls)
         self.assertIn("June Harrington", first.text())
+        self.assertNotIn("article-shortcuts", (public / "125-1" / "types-and-sorts" / "index.html").read_text())
         self.assertEqual(first.metadata.get("citation_author"), ["June Harrington"])
         self.assertEqual(first.metadata.get("citation_firstpage"), ["2"])
         self.assertEqual(first.metadata.get("citation_lastpage"), ["3"])
         self.assertFalse(list((public / "125-1").rglob("*.pdf")))
+        external_contents = public / "125-1" / "index.html"
+        self.assertIn(external, pages[external_contents].links)
+        self.assertIn("types-and-sorts/index.html", pages[external_contents].links)
+        self.assertIn('aria-label="Types and Sorts — full text on another site"', external_contents.read_text())
+        native = pages[public / "125-2" / "bound-volumes" / "index.html"]
+        self.assertIn("Fictional reading.", native.text())
+        self.assertLess(native.text().index("Fictional reading."), native.text().index("Other formats and sources"))
         table = pages[public / "125-2" / "index.html"]
         for word in ("Articles", "News and Comments", "The Upper Shelf", "Bound Volumes"):
             self.assertIn(word, table.text())
@@ -211,6 +219,36 @@ class JournalPublicationTests(unittest.TestCase):
         self.cli("init", "--volume", "125", "--number", "2", "--year", "2028", "--season", "Spring", success=False)
         self.assertEqual(data, json.loads(manifest.read_text()))
 
+    def test_authored_html_in_nested_folder(self):
+        article = dict(slug="evidence", title="Evidence", department="Articles", html="files/reading.html",
+                       assets=["files/leaf.svg", "files/addendum.css"])
+        issue = self.create_issue("125-1", 1, articles=[article])
+        source = issue / "evidence" / "files"
+        source.mkdir(parents=True)
+        (source / "leaf.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 3"/>')
+        (source / "addendum.css").write_text(".wlq-reading img { display: block }")
+        (source / "reading.html").write_text(
+            '<!doctype html><html lang="de"><head><title>Evidence</title>'
+            '<link data-reading-style rel="stylesheet" href="addendum.css"></head><body>'
+            '<header>Standalone masthead</header><main><article data-reading-body><p id="main">'
+            'Die <em>Quelle</em> ist lesbar.<sup><a href="#note">1</a></sup></p>'
+            '<figure><img src="leaf.svg" alt="Leaf"></figure><aside id="note">Anmerkung.</aside>'
+            '</article></main></body></html>')
+        self.cli("build")
+        src = self.site / "issues" / "125-1" / "evidence" / "index.html"
+        page = self.check_site_links()[src]
+        canonical = src.read_text()
+        self.assertIn("Die Quelle ist lesbar.", page.text())
+        self.assertIn("Anmerkung.", page.text())
+        self.assertNotIn("Standalone masthead", canonical)
+        self.assertIn('class="wlq-reading" lang="de"', canonical)
+        self.assertIn("files/leaf.svg", page.urls)
+        self.assertIn("files/addendum.css", page.urls)
+        self.assertIn("#note", page.links)
+        self.assertIn("#journal-main", page.links)
+        self.assertEqual(canonical.count('id="main"'), 1)
+        self.assertIn("files/reading.html", page.links)
+
     def test_missing_declared_attachment_fails_check(self):
         self.create_issue("125-1", 1, pdf="missing.pdf", articles=[{
             "slug": "first-item", "title": "First Item", "department": "Articles",
@@ -247,6 +285,11 @@ class JournalPublicationTests(unittest.TestCase):
             self.assertGreater((out / name).stat().st_size, 0)
         self.assertEqual(original, (out / "print.pdf").read_bytes())
         self.assertNotEqual(original, (out / "edition.pdf").read_bytes())
+        canonical = (out / "index.html").read_text()
+        self.assertIn('class="wlq-reading"', canonical)
+        self.assertEqual(canonical.count("<h1>"), 1)
+        self.assertIn("φω", canonical)
+        self.assertIn('rel="footnote"', canonical)
         self.assertIn(item["title"], pages[out / "reading.html"].text())
         self.assertIn("index.html", pages[out / "reading.html"].links)
 
