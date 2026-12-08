@@ -8,6 +8,7 @@ import os
 import re
 from shutil import copytree
 from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
 
 from article_reading import load_reading
 
@@ -126,7 +127,8 @@ def resource_list(resources):
 
 def logo(root):
     return (f'<a class="wordmark" href="{root}index.html" aria-label="{JOURNAL}, home">'
-            '<span>Wisconsin Lutheran</span> <strong>Quarterly</strong></a>')
+            '<span class="folio-mark" aria-hidden="true"><i></i><i></i><i></i></span>'
+            '<span class="wordmark-type"><span>Wisconsin Lutheran</span> <strong>Quarterly</strong></span></a>')
 
 
 def page(output, route, title, description, main, current="", metadata="", base_url="",
@@ -145,15 +147,15 @@ def page(output, route, title, description, main, current="", metadata="", base_
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}{"" if title == JOURNAL else " | " + JOURNAL}</title>
 <meta name="description" content="{e(description)}">{canonical}{metadata}
-<link rel="stylesheet" href="{root}assets/fonts/schola.css"><link rel="stylesheet" href="{root}assets/site.css">{reader_styles}</head><body>
+<meta name="theme-color" content="#002140"><link rel="stylesheet" href="{root}assets/fonts/folio.css"><link rel="stylesheet" href="{root}assets/site.css">{reader_styles}</head><body>
 <a class="skip" href="#{main_id}">Skip to content</a>
-<header class="site-header"><div class="header-inner">
-<div class="colophon"><a href="{WLS}">Wisconsin Lutheran Seminary</a><span>ISSN {ISSN}</span></div>
-<div class="masthead">{logo(root)}<p>Edited by the faculty of Wisconsin Lutheran Seminary</p></div>
+<header class="site-header">
+<div class="colophon"><div class="header-inner"><a href="{WLS}">Wisconsin Lutheran Seminary <span class="angle-arrow" aria-hidden="true"></span></a><span>ISSN {ISSN}</span></div></div>
+<div class="header-inner masthead">{logo(root)}
 <nav class="main-nav" aria-label="Main">{"".join(nav)}</nav></div></header>
 <main id="{main_id}" tabindex="-1" class="wrap">{main}</main>
 <footer><div class="footer-inner"><div><a class="footer-name" href="{root}index.html">{JOURNAL}</a>
-<p>Wisconsin Lutheran Seminary · Mequon, Wisconsin</p></div>
+<p>Edited by the faculty of Wisconsin Lutheran Seminary · Mequon, Wisconsin</p></div>
 <nav aria-label="Footer">{link(root+"archive/", "Issue archive")}{link(root+"about/", "About the journal")}{link(SUBSCRIPTIONS, "Print subscriptions")}</nav>
 </div></footer>{reader_scripts}</body></html>'''
     target = output / route
@@ -175,55 +177,76 @@ def issue_actions(issue):
     ])
 
 
+def issue_spread(output, issue):
+    """Set the digital cover beside an original leaf when the issue contains facsimiles."""
+    volume, number = issue["volume"], issue["number"]
+    title = issue_title(issue)
+    folder = output / "issues" / slug(issue)
+    plates = sorted(p for p in folder.glob("*/facsimiles/*") if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"})
+    leaf = (f'<img class="source-leaf" src="{e(plates[0].relative_to(output).as_posix())}" alt="">'
+            if plates else '<span class="endpaper"></span>')
+    caption = "Digital cover with original facsimile" if plates else "Digital cover"
+    return (f'<figure class="cover-study"><div class="cover-stage" aria-hidden="true">{leaf}'
+            '<div class="digital-cover"><div class="cover-geometry"></div><div class="cover-type">'
+            '<span>Wisconsin Lutheran</span><b>Quarterly</b></div>'
+            f'<div class="cover-folio"><i>{e(title)}</i><span>Vol. {e(volume)} &nbsp; / &nbsp; No. {e(number)}</span></div>'
+            f'</div></div><figcaption><span>{caption}</span><span>{e(title)}</span></figcaption></figure>')
+
+
 def reading_list(issue):
+    records = list(issue.get("articles", []))
+    if not records:
+        return ""
+    featured = records[:3]
+    if not issue.get("pdf") and not any(x.get("html") or x.get("external_url") or x.get("pdf") for x in featured):
+        reading = next((x for x in records[3:] if x.get("html") or x.get("external_url") or x.get("pdf")), None)
+        if reading:
+            featured[-1] = reading
     rows = []
-    articles = issue.get("articles", [])
-    # Put at least one available reading within reach on the featured issue.
-    featured = list(articles[:3])
-    if not issue.get("pdf"):
-        def has_text(item):
-            return any(item.get(key) for key in ("html", "pdf", "external_url", "downloads"))
-        if featured and not any(has_text(item) for item in featured):
-            reading = next((item for item in articles[3:] if has_text(item)), None)
-            if reading:
-                featured[-1] = reading
     for item in featured:
-        byline = ", ".join(authors(item))
         url = f'issues/{slug(issue)}/{slug(item)}/'
-        rows.append(f'<li>{link(url, item["title"])}' + (f'<span>{e(byline)}</span>' if byline else '') + '</li>')
-    if not rows:
-        return (f'<div class="feature-aside"><h2>Journal archive</h2><p>Browse available issues by volume and year.</p>'
-                f'{link("archive/", "Browse the archive", "text-action")}</div>')
+        names = ", ".join(authors(item))
+        folios = pages_label(item)
+        meta = " · ".join(filter(None, [names, folios]))
+        rows.append(f'<li><a href="{e(navigation_url(url))}"><span>{e(item["title"])}</span><i class="angle-arrow" aria-hidden="true"></i></a>'
+                    + (f'<p>{e(meta)}</p>' if meta else '') + '</li>')
     return ('<section class="feature-aside"><h2>In this issue</h2><ul class="highlights">'
             + "".join(rows) + '</ul></section>')
 
 
+def display_date(issue):
+    """Emphasize the year when the cover title is the normal season-and-year date."""
+    title = issue_title(issue)
+    year = str(issue["year"])
+    if title.endswith(" " + year):
+        return f'{e(title[:-len(year)].strip())} <i>{e(year)}</i>'
+    return e(title)
+
+
 def homepage(output, issues, base_url):
-    if issues:
-        issue = next((i for i in issues if i.get("pdf") or i.get("external_url")), issues[0])
-        historical = issue.get("journal_title")
-        historical_name = f'<p class="feature-imprint"><i>{e(historical)}</i></p>' if historical and historical != JOURNAL else ""
-        title, issue_url = issue_title(issue), f"issues/{slug(issue)}/"
-        feature = (f'<div class="feature"><section class="feature-lead"><p class="eyebrow">Featured issue</p>'
-                   f'<h1>{e(title)}</h1>{historical_name}<p class="feature-imprint">{e(imprint(issue))}</p>'
-                   f'{link(issue_url, "View issue contents", "button")}</section>{reading_list(issue)}</div>')
-    else:
-        feature = '<section class="intro"><h1>Issue archive</h1><p>Issues will appear here as they are added.</p></section>'
-    archive = ('<h2>Browse the archive</h2><p>Find issues and articles by volume and year.</p>'
-               + link("archive/", "All issues", "text-action"))
-    if len(issues) > 1:
-        other = next(i for i in issues if i is not issue)
-        date = issue_title(other)
-        identity = other.get("journal_title") or JOURNAL
-        archive = (f'<h2>From the archive</h2><p><i>{e(identity)}</i><br>{e(imprint(other))} / {e(date)}</p>'
-                   + link(f"issues/{slug(other)}/", f"Explore {date}", "text-action"))
-    about = ('<h2>About the Quarterly</h2><p>Journal information, print subscriptions, and guidance for contributors.</p>'
-             + link("about/", "Journal information", "text-action"))
+    if not issues:
+        page(output, "", JOURNAL, "Browse issues and articles of the Wisconsin Lutheran Quarterly.",
+             '<section class="intro"><h1>Issue archive</h1><p>Issues will appear here as they are added.</p></section>', "home", base_url=base_url)
+        return
+    issue = next((i for i in issues if i.get("pdf") or i.get("external_url")), issues[0])
+    issue_url = f"issues/{slug(issue)}/"
+    historical = issue.get("journal_title")
+    history = f'<p class="feature-historical"><i>{e(historical)}</i></p>' if historical and historical != JOURNAL else ""
+    description = issue.get("description", "")
+    summary = f'<p class="feature-copy">{e(description)}</p>' if description else ""
+    date = display_date(issue)
+    feature = (f'<section class="feature"><div class="feature-lead"><p class="eyebrow">Featured issue</p>'
+               f'<h1>{date}</h1>{history}<p class="feature-imprint">{e(imprint(issue))}</p>{summary}'
+               f'{link(issue_url, "View issue contents", "button")}</div>{issue_spread(output, issue)}</section>')
+    other = next((i for i in issues if i is not issue), None)
+    archive = (f'<p class="archive-date">{link("issues/"+slug(other)+"/", issue_title(other))}</p>'
+               f'<p>{e(imprint(other))}</p>' if other else '')
+    resources = ('<aside class="archive-callout"><h2>From the archive</h2>' + archive + link("archive/", "Browse all issues", "text-action"))
     if (output / "style" / "reading.html").is_file():
-        about = ('<h2>WLQ style specimen</h2><p>Explore the journal’s reading design in HTML, Word, PDF, Markdown, and EPUB.</p>'
-                 + link("style/", "Read the specimen", "text-action"))
-    browse = f'<section class="home-resources"><div>{archive}</div><div>{about}</div></section>'
-    page(output, "", JOURNAL, "Browse issues and articles of the Wisconsin Lutheran Quarterly.", feature + browse, "home", base_url=base_url)
+        resources += '<div class="specimen-link">' + link("style/", "WLQ style specimen", "text-action") + '</div>'
+    resources += '</aside>'
+    lower = '<div class="home-resources">' + reading_list(issue) + resources + '</div>'
+    page(output, "", JOURNAL, "Browse issues and articles of the Wisconsin Lutheran Quarterly.", feature + lower, "home", base_url=base_url)
 
 
 def archive_page(output, issues, base_url):
@@ -236,7 +259,7 @@ def archive_page(output, issues, base_url):
         for issue in sorted(group, key=sort_key):
             historical = issue.get("journal_title")
             rows.append(f'<li><a href="../issues/{slug(issue)}/index.html"><span class="archive-num">No. {e(issue["number"])}</span>'
-                        f'<span>{e(issue_title(issue))}</span><span aria-hidden="true">↗</span></a>'
+                        f'<span>{e(issue_title(issue))}</span><span class="angle-arrow" aria-hidden="true"></span></a>'
                         + (f'<p>{e(historical)}</p>' if historical and historical != JOURNAL else '') + '</li>')
         sections.append(f'<section class="archive-volume"><div><h2>{e(year)}</h2><p class="eyebrow">Volume {e(volume)}</p></div>'
                         f'<ul>{"".join(rows)}</ul></section>')
@@ -276,10 +299,20 @@ def style_page(output, base_url):
         ("TEI source (XML)", "source.xml"),
     ]
     links = resource_list([(label, name) for label, name in formats if (directory / name).is_file()])
+    source = directory / "source.xml"
+    sample = ""
+    if source.is_file():
+        ns = {"t": "http://www.tei-c.org/ns/1.0"}
+        tree = ElementTree.parse(source)
+        title = tree.find(".//t:titleStmt/t:title", ns)
+        paragraph = tree.find(".//t:body//t:p", ns)
+        if title is not None and paragraph is not None:
+            sample = ('<div class="specimen-excerpt"><p class="eyebrow">Reading specimen</p>'
+                      f'<h2><i>{e("".join(title.itertext()))}</i></h2><p>{e(" ".join("".join(paragraph.itertext()).split()))}</p>'
+                      + link("reading.html", "Continue reading", "text-action") + '</div>')
     main = (f'<div class="crumb">{link("../about/", "About the journal")}</div>'
-            '<div class="intro"><h1>WLQ style specimen</h1><p>An original design specimen for the <i>Wisconsin Lutheran Quarterly</i>. '
-            'The same text shows the journal’s typography, headings, quotations, and notes across publication formats.</p></div>'
-            '<section class="article-body"><h2>Read or download</h2>' + links + '</section>')
+            '<div class="intro"><h1>WLQ style specimen</h1><p>Read an original essay in the Quarterly’s Folio design or compare it across the five publication formats.</p></div>'
+            f'<div class="specimen-layout">{sample}<section class="specimen-formats"><h2>Read or download</h2>{links}</section></div>')
     page(output, "style", "WLQ style specimen", "An original specimen of the WLQ publication design in five formats, with TEI source.", main, base_url=base_url)
 
 
@@ -313,7 +346,7 @@ def contents(issue):
 def issue_page(output, issue, base_url):
     title, history = issue_title(issue), issue.get("journal_title")
     upper = f'<div class="crumb">{link("../../archive/", "Issue archive")}</div>'
-    intro = (f'<header class="issue-heading"><p class="eyebrow">{e(imprint(issue))}</p><h1>{e(title)}</h1>'
+    intro = (f'<header class="issue-heading"><p class="eyebrow">{e(imprint(issue))}</p><h1>{display_date(issue)}</h1>'
              + (f'<p class="historical">{e(history)}</p>' if history and history != JOURNAL else '') + '</header>')
     description = issue.get("description", "")
     summary = f'<p class="summary">{e(description)}</p>' if description else ""
@@ -396,7 +429,7 @@ def article_page(output, issue, item, pos, base_url):
     for index,label in ((pos-1,"Previous"),(pos+1,"Next")):
         if 0 <= index < len(issue["articles"]):
             target = issue["articles"][index]
-            nav.append(f'<a href="../{slug(target)}/index.html"><small>{label} article</small>{e(target["title"])}</a>')
+            nav.append(f'<a class="{label.lower()}" href="../{slug(target)}/index.html"><small>{label} article</small>{e(target["title"])}</a>')
     adjacent = '<nav class="adjacent" aria-label="Adjacent articles">'+"".join(nav)+'</nav>' if nav else ""
     article_base = urljoin(base_url.rstrip("/")+"/",route+"/") if base_url else ""
     meta = article_meta(issue,item,article_base)

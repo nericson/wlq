@@ -263,7 +263,7 @@ class JournalPublicationTests(unittest.TestCase):
         candidates = [ROOT / ".editions-engine", ROOT.parent / "editions"]
         if os.getenv("EDITIONS_ENGINE"):
             candidates.insert(0, Path(os.environ["EDITIONS_ENGINE"]))
-        engine = next((p.resolve() for p in candidates if (p / "themes" / "wlq.json").is_file()), None)
+        engine = next((p.resolve() for p in candidates if (p / "themes" / "wlq-folio.json").is_file()), None)
         if not engine:
             self.skipTest("Set EDITIONS_ENGINE to the pinned checkout to test typesetting")
 

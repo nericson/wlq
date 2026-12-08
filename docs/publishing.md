@@ -45,7 +45,7 @@ These two fictional contributions illustrate a group of articles followed by a d
 | Approved full-issue PDF | Put the file beside the issue manifest and set its `pdf` field to the filename. Articles with printed page numbers can open the correct location in the issue. |
 | Approved article PDF or standalone HTML | Put the file in `issues/<issue-slug>/<article-slug>/`. Set that article's `pdf` or `html` to a path relative to that directory. Keep published PDF or HTML filenames stable when correcting the issue. |
 | Additional reading formats | The article's `downloads` object pairs the reader-facing label with the local file or the publisher's URL, for example `{"Author’s PDF": "https://journal.example/articles/register.pdf"}`. |
-| TEI source | Place `source.xml` and `edition.toml` together in the article directory. Set the article's `tei` to `"source.xml"` and the TOML manifest's `theme` to `"wlq"`. The original design specimen in `style/` supplies a complete example. |
+| TEI source | Place `source.xml` and `edition.toml` together in the article directory. Set the article's `tei` to `"source.xml"` and the TOML manifest's `theme` to `"wlq-folio"`. The original design specimen in `style/` supplies a complete example. |
 
 Use printed page numbers in `page_start` and `page_end`. PDF viewers count the front cover and other unnumbered sheets. If printed page 5 occupies the seventh PDF page, the issue-level `pdf_page_offset` is `2`. An article's `pdf_page` sets its precise physical start in the PDF when pagination varies within the issue. Open at least two articles in a PDF viewer to check alignment.
 
