@@ -122,10 +122,10 @@ def copy_assets(record, source, dest):
 def load_engine(option):
     candidates = [Path(option)] if option else [ROOT / ".editions-engine", ROOT.parent / "editions"]
     for candidate in candidates:
-        if (candidate / "themes" / "wlq.json").is_file():
+        if (candidate / "themes" / "wlq-folio.json").is_file():
             sys.path.insert(0, str(candidate.resolve()))
             return
-    raise ValueError("Provide --engine PATH to the pinned Editions checkout with the wlq theme")
+    raise ValueError("Provide --engine PATH to the pinned Editions checkout with the wlq-folio theme")
 
 
 def render_tei(source, dest, *, drafts=False, **context):
@@ -134,13 +134,13 @@ def render_tei(source, dest, *, drafts=False, **context):
     from engine.render import render
     from engine.site import load_theme
     entry = load_edition(source)
-    if entry["theme"] != "wlq":
-        raise ValueError(f"{source}: specify theme = \"wlq\" in edition.toml")
+    if entry["theme"] not in {"wlq-folio", "wlq"}:
+        raise ValueError(f"{source}: choose wlq-folio or wlq in edition.toml")
     if not entry["publish"] and not drafts:
         raise ValueError(f"{source}: the article edition.toml is still marked as a draft")
     entry.update(context)
     dest.mkdir(parents=True, exist_ok=True)
-    render(source / "source.xml", dest, load_theme("wlq"), entry)
+    render(source / "source.xml", dest, load_theme(entry["theme"]), entry)
     shutil.copy2(source / "source.xml", dest / "source.xml")
     if entry["logo"]:
         shutil.copy2(source / entry["logo"], dest / entry["logo"])

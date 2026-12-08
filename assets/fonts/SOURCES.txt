@@ -2,3 +2,7 @@ TeX Gyre Schola 2.005, by the TeX Gyre project. The four OpenType font
 files are distributed unmodified. See GUST-FONT-LICENSE.txt for permissions.
 The font source and complete distribution are available at
 https://ctan.org/pkg/tex-gyre and https://mirrors.ctan.org/fonts/tex-gyre.zip.
+
+WLQ Folio uses Spectral, by Production Type, and Source Sans 3, by Adobe,
+under the SIL Open Font License 1.1. See folio/SOURCES.md for upstream
+downloads, versions, SHA-256 digests, and both license notices.

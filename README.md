@@ -10,7 +10,7 @@ This is a static issue and article publication site for *Wisconsin Lutheran Quar
 2. Install the pinned engine below when building the archive, which includes TEI articles. Add approved issue or article PDFs, external records, or TEI source. Check the record with `python publish.py check` and preview with `python publish.py build --include-drafts`, then `python publish.py serve`. When working in a separate directory, give its path to both check and build.
 3. When cleared for release, place the approved files in the public issue directory, set `publish` to `true`, and merge the reviewed changes to `main`. GitHub Actions tests and builds the journal, renders its specimen and TEI contributions, and deploys the result to GitHub Pages.
 
-[Editor’s publishing guide](docs/publishing.md) · [House style and print measurements](https://github.com/nericson/editions/blob/main/docs/wlq-style.md)
+[Editor’s publishing guide](docs/publishing.md) · [WLQ Folio design specification](https://github.com/nericson/editions/blob/main/docs/wlq-folio.md)
 
 ## Reproduce the typesetting
 
@@ -24,4 +24,4 @@ python publish.py build --with-style --engine .editions-engine
 python publish.py serve
 ```
 
-For a TEI contribution, place `source.xml` and `edition.toml` together in its article directory, set the manifest theme to `wlq`, and add `"tei": "source.xml"` to the article record. The supplied print PDF can remain the edition of record alongside the retypeset PDF. See [the specimen source and manifest](style/) for a complete example.
+For a TEI contribution, place `source.xml` and `edition.toml` together in its article directory, set the manifest theme to `wlq-folio`, and add `"tei": "source.xml"` to the article record. The Folio theme uses Spectral for reading text, Source Sans 3 for navigational type, and Midnight Blue with a Seminary Red accent. An existing manifest may select `wlq` to reproduce the earlier Schoolbook setting. The supplied print PDF can remain the edition of record alongside the retypeset PDF. See [the specimen source and manifest](style/) for a complete example.
